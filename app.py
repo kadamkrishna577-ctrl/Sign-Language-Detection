@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import streamlit as st
 from streamlit_webrtc import webrtc_streamer, VideoProcessorBase, WebRtcMode
 import cv2
@@ -12,13 +14,13 @@ import av
 # --- 1. Streamlit Page Setup ---
 st.set_page_config(page_title="Sign Language Translator", layout="wide")
 st.title("Real-Time Sign Language Translator")
-st.markdown("Perform a sign ('hello', 'thanks', 'iloveyou') to see the real-time translation.")
+st.markdown("Perform one of the supported signs to add it to the transcript.")
 
 # --- 2. Define the WebRTC Video Processor ---
 class SignLanguageProcessor(VideoProcessorBase):
     def __init__(self):
         # Initialize variables
-        self.actions = np.array(['hello', 'thanks', 'iloveyou', 'yes', 'no', 'please', 'sorry', 'help', 'eat', 'sleep'])
+        self.actions = np.array(json.loads((Path(__file__).resolve().parent / "labels.json").read_text(encoding="utf-8")))
         self.sequence = []
         self.sentence = []
         self.threshold = 0.85

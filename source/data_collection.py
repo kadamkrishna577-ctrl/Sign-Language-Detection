@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import cv2
 import numpy as np
 import mediapipe as mp
@@ -32,7 +34,7 @@ pose_landmarker = vision.PoseLandmarker.create_from_options(options_pose)
 
 # --- 3. Variables for Dataset ---
 DATA_PATH = os.path.join('MP_Data') 
-actions = np.array(['hello', 'thanks', 'iloveyou','sorry','yes','no','help','please','eat','sleep']) # Add more signs here later
+actions = np.array(json.loads((Path(__file__).resolve().parents[1] / "labels.json").read_text(encoding="utf-8"))) # Add more signs here later
 no_sequences = 30
 sequence_length = 30
 

@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import os
 import numpy as np
 from sklearn.model_selection import train_test_split
@@ -7,7 +9,7 @@ from keras.layers import LSTM, Dense
 from keras.callbacks import TensorBoard
 
 DATA_PATH = os.path.join('MP_Data')
-actions = np.array(['hello', 'thanks', 'iloveyou','sorry','yes','no','help','please','eat','sleep'])
+actions = np.array(json.loads((Path(__file__).resolve().parents[1] / "labels.json").read_text(encoding="utf-8")))
 no_sequences = 30
 sequence_length = 30
 

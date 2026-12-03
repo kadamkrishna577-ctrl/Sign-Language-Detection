@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import os
 import numpy as np
 from sklearn.model_selection import train_test_split
@@ -10,7 +12,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 import mediapipe as mp
 
-actions = np.array(['hello', 'thanks', 'iloveyou','sorry','yes','no','help','please','eat','sleep'])
+actions = np.array(json.loads((Path(__file__).resolve().parents[1] / "labels.json").read_text(encoding="utf-8")))
 
 model = Sequential()
 model.add(LSTM(64, return_sequences=True, activation='relu', input_shape=(30, 258)))
